@@ -1,5 +1,5 @@
 {
-  "name": "personal-productivity-dashboard",
+  "name": "focus-dashboard",
   "version": "1.0.0",
   "description": "A beginner-friendly Vanilla TypeScript learning project: Personal Productivity Dashboard with Task Manager and Live Weather Widget.",
   "scripts": {
