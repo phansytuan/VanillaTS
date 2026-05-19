@@ -5,7 +5,9 @@
   "scripts": {
     "build": "tsc",
     "watch": "tsc --watch",
-    "start": "tsc --watch"
+    "start": "tsc --watch",
+    "serve": "npx serve .",
+    "deploy": "vercel --prod"
   },
   "devDependencies": {
     "typescript": "^5.4.5"
