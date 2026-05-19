@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus — Personal Productivity Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ============================================================
+         LEARNING NOTE: HTML Structure as the Blueprint
+         Our TypeScript code will find and manipulate these elements
+         by their `id` and `class` attributes. Think of the HTML as
+         the skeleton, CSS as the skin, and TypeScript as the brain.
+    ============================================================ -->
+
+    <div class="grain-overlay"></div>
+
+    <header class="app-header">
+      <div class="header-left">
+        <span class="logo-mark">◈</span>
+        <h1 class="app-title">Focus</h1>
+      </div>
+      <div class="header-right">
+        <!-- LEARNING NOTE: This <time> element will be updated dynamically by TypeScript -->
+        <time id="live-clock" class="live-clock" datetime="">--:--:--</time>
+        <span id="live-date" class="live-date">Loading date...</span>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+
+      <!-- ==================== TASK MANAGER PANEL ==================== -->
+      <section class="panel panel-tasks" aria-label="Task Manager">
+        <div class="panel-header">
+          <h2 class="panel-title">Tasks</h2>
+          <!-- LEARNING NOTE: These filter buttons use data-filter attributes.
+               Our TypeScript uses Event Delegation to handle all clicks on
+               the parent #filter-bar, not on each button individually. -->
+          <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter tasks">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Done</button>
+          </div>
+        </div>
+
+        <div class="task-stats">
+          <!-- TypeScript will update these stat spans dynamically -->
+          <span id="stat-total" class="stat">
+            <span class="stat-number">0</span>
+            <span class="stat-label">Total</span>
+          </span>
+          <span id="stat-active" class="stat">
+            <span class="stat-number">0</span>
+            <span class="stat-label">Active</span>
+          </span>
+          <span id="stat-done" class="stat">
+            <span class="stat-number">0</span>
+            <span class="stat-label">Done</span>
+          </span>
+        </div>
+
+        <!-- LEARNING NOTE: This <form> triggers a 'submit' event.
+             Using a form (instead of just a button click) is best practice
+             because it also responds to pressing the Enter key. -->
+        <form id="task-form" class="task-form" novalidate>
+          <input
+            type="text"
+            id="task-input"
+            class="task-input"
+            placeholder="Add a new task…"
+            autocomplete="off"
+            aria-label="New task description"
+            maxlength="120"
+          />
+          <select id="priority-select" class="priority-select" aria-label="Task priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+          <button type="submit" class="btn-add" aria-label="Add task">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+        </form>
+
+        <!-- LEARNING NOTE: The task list is EMPTY in the HTML on purpose.
+             TypeScript will RENDER all tasks here dynamically. This is called
+             "dynamic DOM manipulation" — a core skill in web development. -->
+        <ul id="task-list" class="task-list" role="list" aria-label="Task list">
+          <!-- Tasks are injected here by TypeScript -->
+        </ul>
+
+        <div class="panel-footer">
+          <button id="btn-clear-completed" class="btn-ghost">
+            Clear completed
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== WEATHER WIDGET PANEL ==================== -->
+      <section class="panel panel-weather" aria-label="Weather Widget">
+        <div class="panel-header">
+          <h2 class="panel-title">Weather</h2>
+          <button id="btn-refresh-weather" class="btn-icon-refresh" aria-label="Refresh weather">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- City search form -->
+        <form id="city-form" class="city-form" novalidate>
+          <input
+            type="text"
+            id="city-input"
+            class="city-input"
+            placeholder="Enter city name…"
+            autocomplete="off"
+            aria-label="City name for weather"
+          />
+          <button type="submit" class="btn-search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+        </form>
+
+        <!-- LEARNING NOTE: This area shows different states — loading, error, or data.
+             TypeScript controls which state is visible at any given time. -->
+        <div id="weather-display" class="weather-display">
+          <div id="weather-loading" class="weather-state weather-loading hidden">
+            <div class="spinner"></div>
+            <p>Fetching weather…</p>
+          </div>
+
+          <div id="weather-error" class="weather-state weather-error hidden">
+            <span class="error-icon">⚠</span>
+            <p id="weather-error-msg">Could not load weather.</p>
+          </div>
+
+          <div id="weather-data" class="weather-state weather-data hidden">
+            <div class="weather-main">
+              <span id="weather-icon" class="weather-icon">🌤</span>
+              <div class="weather-temp-block">
+                <span id="weather-temp" class="weather-temp">--°</span>
+                <span id="weather-feels" class="weather-feels">Feels like --°</span>
+              </div>
+            </div>
+            <div class="weather-details">
+              <p id="weather-city" class="weather-city">--</p>
+              <p id="weather-desc" class="weather-desc">--</p>
+              <div class="weather-meta">
+                <span id="weather-humidity">💧 --%</span>
+                <span id="weather-wind">💨 -- km/h</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== QUOTE WIDGET PANEL ==================== -->
+      <section class="panel panel-quote" aria-label="Inspiration Quote">
+        <div class="panel-header">
+          <h2 class="panel-title">Inspiration</h2>
+          <button id="btn-new-quote" class="btn-icon-refresh" aria-label="Get new quote">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+            </svg>
+          </button>
+        </div>
+
+        <div id="quote-display" class="quote-display">
+          <div id="quote-loading" class="weather-state weather-loading">
+            <div class="spinner"></div>
+            <p>Loading inspiration…</p>
+          </div>
+          <div id="quote-data" class="quote-data hidden">
+            <svg class="quote-mark" viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0 28V17.6C0 7.46667 5.6 1.6 16.8 0L18.4 3.2C13.4667 4.26667 10.1333 6.13333 8.4 8.8C6.66667 11.4667 5.86667 14.4 6 17.6H12V28H0ZM22 28V17.6C22 7.46667 27.6 1.6 38.8 0L40 3.2C35.0667 4.26667 31.7333 6.13333 30 8.8C28.2667 11.4667 27.4667 14.4 27.6 17.6H34V28H22Z" fill="currentColor"/>
+            </svg>
+            <blockquote id="quote-text" class="quote-text">…</blockquote>
+            <cite id="quote-author" class="quote-author">—</cite>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PROGRESS PANEL ==================== -->
+      <section class="panel panel-progress" aria-label="Today's Progress">
+        <div class="panel-header">
+          <h2 class="panel-title">Today's Progress</h2>
+        </div>
+        <div class="progress-content">
+          <div class="progress-ring-container">
+            <!-- SVG circular progress bar — updated by TypeScript -->
+            <svg class="progress-ring" viewBox="0 0 120 120">
+              <circle class="progress-ring-bg" cx="60" cy="60" r="50"/>
+              <circle id="progress-ring-fill" class="progress-ring-fill" cx="60" cy="60" r="50"/>
+            </svg>
+            <div class="progress-label">
+              <span id="progress-percent" class="progress-percent">0%</span>
+              <span class="progress-sub">complete</span>
+            </div>
+          </div>
+          <div class="progress-message">
+            <p id="progress-msg" class="progress-msg-text">Add some tasks to get started!</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ============================================================
+         LEARNING NOTE: Loading the compiled TypeScript output.
+         - We load "dist/app.js" (the COMPILED output, not the source .ts file)
+         - type="module" enables ES Module syntax (import/export) in the browser
+         - This tag goes at the END of body so the DOM is fully loaded before
+           our script runs. This way document.getElementById() actually finds elements!
+    ============================================================ -->
+    <script type="module" src="dist/app.js"></script>
+  </body>
+</html>

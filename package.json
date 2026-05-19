@@ -1,0 +1,16 @@
+{
+  "name": "personal-productivity-dashboard",
+  "version": "1.0.0",
+  "description": "A beginner-friendly Vanilla TypeScript learning project: Personal Productivity Dashboard with Task Manager and Live Weather Widget.",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "start": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  },
+  "keywords": ["typescript", "learning", "dashboard", "todo", "weather"],
+  "author": "You!",
+  "license": "MIT"
+}

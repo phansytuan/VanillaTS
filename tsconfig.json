@@ -1,0 +1,45 @@
+{
+  "compilerOptions": {
+    // --- Output Settings ---
+    // Tell TypeScript WHERE to find our source files and WHERE to write the compiled JS.
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    // --- Language & Environment ---
+    // "ES2020" gives us async/await, Promises, and modern JS features.
+    "target": "ES2020",
+    // "DOM" gives TypeScript knowledge of browser APIs (document, fetch, localStorage, etc.)
+    "lib": ["ES2020", "DOM"],
+    // Use standard ES module syntax (import/export). We use "None" since we have a single output file.
+    "module": "ES2020",
+    "moduleResolution": "node",
+
+    // --- Strict Type Safety (THE MOST IMPORTANT SETTINGS FOR LEARNING) ---
+    // "strict: true" is a single flag that enables a whole family of strict checks.
+    // This is what makes TypeScript *powerful*. It will catch bugs before they run.
+    "strict": true,
+    // If you access an object property that might not exist, TypeScript will warn you.
+    "strictNullChecks": true,
+    // Prevents you from using 'any' type implicitly (you must be explicit).
+    "noImplicitAny": true,
+
+    // --- Code Quality ---
+    // Warn about variables you declare but never use (helps keep code clean).
+    "noUnusedLocals": true,
+    // Warn about function parameters that are declared but never used.
+    "noUnusedParameters": true,
+    // Ensures all code paths in a function return a value.
+    "noImplicitReturns": true,
+
+    // --- Source Maps ---
+    // This is CRUCIAL for debugging! It creates a map file so that when you
+    // open DevTools, you see your original TypeScript code, not the compiled JS.
+    "sourceMap": true,
+
+    // --- Other ---
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}
