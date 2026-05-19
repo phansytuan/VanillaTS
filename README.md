@@ -105,7 +105,44 @@ Find the `// debugger;` comment in `saveTasksToStorage` and `fetchWeather`. Remo
 ```bash
 npm run build   # Compile TypeScript once
 npm run watch   # Compile and watch for changes (use this during development!)
+npm run serve   # Serve the built site locally
 ```
+
+---
+
+## 🚀 Deployment Guide
+
+### Quick Deploy (5 Minutes)
+
+Your Focus Dashboard is a static site — it can be deployed to any static host for **free**.
+
+#### Option 1: Vercel (Recommended)
+
+```bash
+# Install Vercel CLI
+npm i -g vercel
+
+# Login and deploy
+vercel login
+vercel --prod
+```
+
+Or connect your GitHub repo at [vercel.com](https://vercel.com) for auto-deploy on every push.
+
+#### Option 2: Netlify Drag & Drop
+
+1. Run `npm run build`
+2. Go to [netlify.com](https://netlify.com)
+3. Drag and drop your project folder
+
+#### Option 3: GitHub Pages
+
+1. Push to GitHub
+2. Go to **Settings** → **Pages**
+3. Source: Deploy from branch → `main` → `/root`
+4. Your site: `https://YOUR_USERNAME.github.io/focus-dashboard`
+
+> See [`DEPLOYMENT_GUIDE.md`](./DEPLOYMENT_GUIDE.md) for the **complete** full-stack deployment guide (React, Node.js backend, database, CI/CD, custom domains).
 
 ---
 
